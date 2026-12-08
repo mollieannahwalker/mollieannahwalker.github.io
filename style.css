@@ -98,4 +98,12 @@ footer {
     padding: 1.5rem;
     margin-top: 4rem;
 }
+.quote {
+    font-family: "Allura", cursive;
+    color: white;
+    font-size: 2rem;
+    line-height: 1.4;
+    margin-top: 1rem;
+    font-weight: normal;
+}
 
