@@ -1,18 +1,6 @@
-main {
-    max-width: 800px;
-    margin: 3rem auto;
-    padding: 4rem 2rem;
-
-    border: 10px double #ffffff;
-    border-radius: 10px;
-    background-color: green;
-}
-
 :root {
-    --lavender: #5d4a72;
+    --blue: #507799;
     --white: #ffffff;
-    --green: #7d9e6f;
-    --light-bg: #f8f7fa;
 }
 
 * {
@@ -23,17 +11,91 @@ main {
 
 body {
     font-family: "Imprima", sans-serif;
-    background-color: var(--light-bg);
-    color: var(--lavender);
+    background-color: var(--blue);
+    color: var(--white);
     text-align: center;
     line-height: 1.7;
 }
 
+/* Header */
+header {
+    background-color: var(--blue);
+    color: var(--white);
+    padding: 5rem 1rem;
+}
+
+header h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    letter-spacing: 2px;
+}
+
+/* Navigation */
+nav {
+    background-color: var(--blue);
+    padding: 1rem;
+}
+
 nav a {
+    color: var(--white);
+    text-decoration: none;
+    margin: 0 20px;
     padding: 8px 12px;
     border-radius: 4px;
+    transition: 0.3s;
 }
 
 nav a:hover {
-    background-color: rgba(255,255,255,0.15);
+    background-color: rgba(255, 255, 255, 0.15);
 }
+
+/* Main Content */
+main {
+    max-width: 800px;
+    margin: 3rem auto;
+    padding: 4rem 2rem;
+
+    border: 10px double var(--white);
+    border-radius: 10px;
+
+    background-color: transparent;
+    color: var(--white);
+
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+}
+
+section h2 {
+    margin-bottom: 1rem;
+    color: var(--white);
+}
+
+/* Button */
+.button {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 12px 24px;
+
+    background-color: var(--white);
+    color: var(--blue);
+
+    text-decoration: none;
+    border-radius: 6px;
+
+    transition: 0.3s;
+}
+
+.button:hover {
+    opacity: 0.85;
+}
+
+/* Footer */
+footer {
+    background-color: var(--blue);
+    color: var(--white);
+    padding: 1.5rem;
+    margin-top: 4rem;
+}
+
