@@ -1,4 +1,11 @@
+main {
+    max-width: 800px;
+    margin: 3rem auto;
+    padding: 4rem 2rem;
 
+    border: 6px double var(--olive);
+    background-color: white;
+}
 
 :root {
     --lavender: #5d4a72;
