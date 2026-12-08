@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f3">
+  <meta name="description" content="A home for stories, novels, and poetry by Mollie Annah Walker.">
+  <title>Mollie Annah Walker — Writer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f8f3;
+      --white: #fff;
+      --ink: #292b25;
+      --muted: #696c62;
+      --olive: #68734a;
+      --olive-dark: #4e5936;
+      --lavender: #eee8f5;
+      --lavender-ink: #736084;
+      --line: #e4e5dc;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .skip-link {
+      position: absolute;
+      top: -4rem;
+      left: 1rem;
+      z-index: 10;
+      padding: .65rem 1rem;
+      background: var(--white);
+      color: var(--ink);
+    }
+    .skip-link:focus { top: 1rem; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgb(248 248 243 / 94%);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .nav-wrap {
+      width: min(1080px, calc(100% - 3rem));
+      min-height: 76px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .brand {
+      color: var(--olive-dark);
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    nav { display: flex; align-items: center; gap: clamp(.85rem, 3vw, 2rem); }
+    nav a {
+      color: var(--muted);
+      font-size: .88rem;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    nav a:hover, nav a:focus-visible { color: var(--olive-dark); }
+    main { overflow: hidden; }
+    .hero {
+      position: relative;
+      width: min(1080px, calc(100% - 3rem));
+      min-height: 590px;
+      margin: 0 auto;
+      padding: 8.5rem 0 7rem;
+      display: flex;
+      align-items: center;
+    }
+    .hero::after {
+      content: "“";
+      position: absolute;
+      top: 2.4rem;
+      right: 4%;
+      color: var(--lavender);
+      font-family: var(--serif);
+      font-size: clamp(18rem, 40vw, 34rem);
+      line-height: 1;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .hero-content { max-width: 700px; }
+    .eyebrow {
+      margin: 0 0 1.25rem;
+      color: var(--olive);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.12; }
+    h1 { max-width: 680px; margin: 0; font-size: clamp(3.4rem, 8vw, 6.8rem); letter-spacing: -.055em; }
+    .hero p:not(.eyebrow) { max-width: 470px; margin: 1.5rem 0 2rem; color: var(--muted); font-size: 1.08rem; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .85rem 1.2rem;
+      border: 1px solid var(--olive);
+      border-radius: 2px;
+      background: var(--olive);
+      color: var(--white);
+      font-size: .88rem;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--olive-dark); }
+    .section { padding: 6rem 1.5rem; }
+    .section-inner { width: min(1000px, 100%); margin: 0 auto; }
+    .work { background: var(--white); }
+    .section-heading { max-width: 590px; margin-bottom: 2.8rem; }
+    .section-heading h2, .about-copy h2 { margin: 0 0 1rem; font-size: clamp(2.4rem, 5vw, 3.5rem); letter-spacing: -.035em; }
+    .section-heading > p:last-child, .about-copy > p { color: var(--muted); }
+    .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .work-card {
+      min-height: 245px;
+      padding: 1.7rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      text-decoration: none;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .work-card:hover { transform: translateY(-4px); border-color: var(--olive); }
+    .card-number { color: var(--lavender-ink); font-size: .78rem; letter-spacing: .12em; }
+    .work-card h3 { margin: auto 0 .65rem; font-size: 1.8rem; }
+    .work-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .card-arrow { align-self: flex-end; margin-top: 1rem; color: var(--olive); font-size: 1.2rem; }
+    .about { background: var(--lavender); }
+    .about-layout { display: grid; grid-template-columns: .7fr 1.3fr; align-items: center; gap: clamp(2rem, 8vw, 7rem); }
+    .about-mark {
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgb(115 96 132 / 32%);
+      border-radius: 50%;
+      color: var(--lavender-ink);
+      font-family: var(--serif);
+      font-size: clamp(5rem, 13vw, 10rem);
+      font-style: italic;
+    }
+    .about-copy h2 { margin-bottom: 1.2rem; }
+    .about-copy p { max-width: 580px; }
+    .about-note { margin-top: 1.5rem; color: var(--lavender-ink); font-family: var(--serif); font-size: 1.15rem; font-style: italic; }
+    .site-footer { padding: 2rem 1.5rem; background: var(--olive-dark); color: #f8f8f3; }
+    .footer-inner { width: min(1000px, 100%); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .footer-inner p { margin: 0; font-size: .83rem; }
+    .footer-inner a { color: #f8f8f3; font-size: .83rem; }
+    @media (max-width: 680px) {
+      .nav-wrap { width: min(100% - 2rem, 1080px); min-height: 68px; flex-wrap: wrap; gap: .25rem 1rem; padding: .8rem 0; }
+      .brand { font-size: 1.05rem; }
+      nav { width: 100%; justify-content: space-between; gap: .5rem; }
+      nav a { font-size: .79rem; }
+      .hero { width: calc(100% - 2rem); min-height: 520px; padding: 6rem 0; }
+      .hero::after { top: 4rem; right: -15%; font-size: 19rem; }
+      .section { padding: 4.5rem 1rem; }
+      .work-grid { grid-template-columns: 1fr; }
+      .work-card { min-height: 190px; }
+      .about-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .about-mark { width: min(210px, 60%); margin: 0 auto; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home">Mollie Annah Walker</a>
+      <nav aria-label="Main navigation">
+        <a href="#short-stories">Short Stories</a>
+        <a href="#novels">Novels</a>
+        <a href="#poetry">Poetry</a>
+        <a href="#about">About Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow">Writer · Storyteller</p>
+        <h1 id="hero-title">Stories that stay with you.</h1>
+        <p>A quiet corner for my short stories, novels, and poetry. Welcome—I'm glad you're here.</p>
+        <a class="button" href="#writing">Explore my writing <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="section work" id="writing" aria-labelledby="writing-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">The writing</p>
+          <h2 id="writing-title">A little of everything.</h2>
+          <p>Browse by form and find a place to begin. New work will find its home here.</p>
+        </div>
+        <div class="work-grid">
+          <a class="work-card" id="short-stories" href="#short-stories">
+            <span class="card-number">01 / FICTION</span>
+            <h3>Short Stories</h3>
+            <p>Small worlds, vivid moments, and lives unfolding.</p>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="work-card" id="novels" href="#novels">
+            <span class="card-number">02 / LONG FORM</span>
+            <h3>Novels</h3>
+            <p>Longer journeys and the characters who lead them.</p>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="work-card" id="poetry" href="#poetry">
+            <span class="card-number">03 / VERSE</span>
+            <h3>Poetry</h3>
+            <p>Thoughts, feelings, and images gathered into lines.</p>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="section-inner about-layout">
+        <div class="about-mark" aria-hidden="true">M</div>
+        <div class="about-copy">
+          <p class="eyebrow">A little about me</p>
+          <h2 id="about-title">Hello, I'm Mollie.</h2>
+          <p>I'm a writer who loves finding the extraordinary in everyday moments. This is where I share the stories, poems, and bigger ideas I'm working on.</p>
+          <p class="about-note">Thank you for stopping by.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© <span id="year">2026</span> Mollie Annah Walker</p>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
