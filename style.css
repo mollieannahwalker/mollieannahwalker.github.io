@@ -5,13 +5,13 @@ main {
 
     border: 10px double #4b5f1f;
     border-radius: 10px;
-    background-color: white;
+    background-color: off white;
 }
 
 :root {
     --lavender: #5d4a72;
     --olive: #708238;
-    --white: #ffffff;
+    --white: #fff9f2;
     --light-bg: #f8f7fa;
 }
 
