@@ -44,6 +44,9 @@ nav a {
     text-decoration: none;
     margin: 0 20px;
     padding: 8px 12px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    letter-spacing: 1px;
     border-radius: 4px;
     transition: 0.3s;
 }
