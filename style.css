@@ -107,3 +107,15 @@ footer {
     font-weight: normal;
 }
 
+.profile-image {
+    width: 250px;
+    max-width: 100%;
+    height: auto;
+
+    border: 4px solid white;
+    border-radius: 10px;
+
+    margin-bottom: 2rem;
+
+    box-shadow: 0 0 15px rgba(255,255,255,0.2);
+}
